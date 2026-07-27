@@ -1,0 +1,107 @@
+.hex-grid-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hex-cell {
+  position: absolute;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), z-index 0s;
+  transform-origin: 50% 50%;
+  z-index: 1;
+}
+
+.hex-cell:hover,
+.hex-cell:focus-visible {
+  transform: scale(1.18);
+  z-index: 20;
+}
+
+/* The photo now fills this shape edge-to-edge (a tiny inset border-frame
+   effect comes from .hex-shape's own background peeking through, see
+   .hex-photo/.hex-fallback below) instead of sitting in a small circle
+   inside a padded card. */
+.hex-shape {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  transition: filter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hex-cell:hover .hex-shape,
+.hex-cell:focus-visible .hex-shape {
+  filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.85))
+    drop-shadow(0 0 24px rgba(168, 85, 247, 0.5));
+}
+
+/* A small inset (rather than 0) so .hex-shape's background shows through
+   as a thin hexagonal frame around the photo. Bump this to 0 if you want
+   the photo to run flush to the very edge with no frame at all. */
+.hex-photo {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  /* fills the entire hex bounding box and crops to cover it, so the photo
+     scales to the box's shape/size instead of the box shrinking to fit
+     a small fixed-size avatar */
+  object-fit: cover;
+}
+
+.hex-fallback {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  font-weight: 700;
+  font-size: clamp(11px, 2.6vw, 20px);
+  color: #e9d5ff;
+}
+
+/* Name/role are hidden until hover, overlaid directly on the photo
+   instead of taking up their own space below it. */
+.hex-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  padding: 14%;
+  background: rgba(10, 4, 20, 0.72);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hex-cell:hover .hex-hover-overlay,
+.hex-cell:focus-visible .hex-hover-overlay {
+  opacity: 1;
+}
+
+.hex-name {
+  margin: 0;
+  font-size: clamp(7px, 1.5vw, 12px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fdf4ff;
+  text-shadow: 0 0 12px rgba(217, 70, 239, 0.85);
+}
+
+.hex-role {
+  margin: 0;
+  font-size: clamp(5.5px, 1.1vw, 9px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f9a8d4;
+}

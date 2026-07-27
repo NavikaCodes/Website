@@ -1,0 +1,8 @@
+.pill-list{list-style:none;display:flex;align-items:stretch;gap:6px;margin:0;padding:0;height:100%}
+.pill-list>li{display:flex;height:100%}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:100%;padding:8px 18px;background:var(--pill-bg,#22d3ee);color:var(--pill-text,#05030d);text-decoration:none;border-radius:9999px;box-sizing:border-box;font-weight:700;font-size:12px;line-height:0;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;cursor:pointer;position:relative;overflow:hidden}
+.pill .hover-circle{position:absolute;left:50%;bottom:0;border-radius:50%;background:var(--base,#090513);z-index:1;display:block;pointer-events:none;will-change:transform}
+.pill .label-stack{position:relative;display:inline-block;line-height:1;z-index:2}
+.pill .pill-label{position:relative;z-index:2;display:inline-block;line-height:1;will-change:transform}
+.pill .pill-label-hover{position:absolute;left:0;top:0;color:var(--hover-text,#fff);z-index:3;display:inline-block;will-change:transform,opacity}
+.pill.is-active::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:100%;height:8px;background:var(--base,#090513);z-index:4}
